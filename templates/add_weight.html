@@ -33,6 +33,7 @@
         <h2>⚖ Log Weight</h2>
         <p class="subtitle">Track your progress over time</p>
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <label>Date</label>
             <input type="date" name="measurement_date" required>
             <label>Weight (lbs)</label>

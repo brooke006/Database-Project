@@ -60,6 +60,7 @@
         <div class="error">{{ error }}</div>
         {% endif %}
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <label>Email Address</label>
             <input type="email" name="email" placeholder="you@email.com" required>
             <label>Password</label>

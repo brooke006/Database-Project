@@ -61,6 +61,7 @@
         <div class="error">{{ error }}</div>
         {% endif %}
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <div class="grid2">
                 <div>
                     <label>First Name</label>
@@ -76,7 +77,7 @@
             <label>Date of Birth</label>
             <input type="date" name="dob" required>
             <label>Password</label>
-            <input type="password" name="password" placeholder="Create a password" required>
+            <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" placeholder="Create a password" required>
             <button type="submit">Create Account</button>
         </form>
         <div class="login-link">

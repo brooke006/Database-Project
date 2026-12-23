@@ -68,7 +68,9 @@
             <h2>{{ user[0] }} {{ user[1] }}</h2>
             <p class="email-display">{{ user[2] }}</p>
 
+            {% if error %}<p role="alert" style="color:#ffb4ab">{{ error }}</p>{% endif %}
             <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                 <div class="section-title">Personal Info</div>
                 <div class="grid2">
                     <div>
@@ -86,8 +88,10 @@
                 <input type="date" name="dob" value="{{ user[3] }}" required>
 
                 <div class="section-title">Change Password</div>
+                <label>Current password (required to change email or password)</label>
+                <input type="password" name="current_password" autocomplete="current-password">
                 <label>New Password</label>
-                <input type="password" name="password" placeholder="Leave blank to keep current password">
+                <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" placeholder="Leave blank to keep current password">
                 <p class="hint">Only fill this in if you want to change your password.</p>
 
                 <button type="submit">Save Changes</button>

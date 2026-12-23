@@ -67,6 +67,11 @@
         .goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
         .goal-type { font-size: 13px; font-weight: bold; color: #F5F5F5; }
         .goal-values { font-size: 12px; color: #888; }
+    
+        .inline-form { display: inline; margin: 0; }
+        .inline-form button { cursor: pointer; font: inherit; }
+        .logout-btn { background: transparent; color: #FFD700; border: 1px solid #FFD700; border-radius: 6px; padding: 6px 12px; }
+        .btn-delete { background: transparent; border: 0; }
     </style>
 </head>
 <body>
@@ -80,7 +85,7 @@
             <a href="/add_water">+ Water</a>
             <a href="/add_goal">+ Goal</a>
             <a href="/profile" class="profile-btn">👤 Profile</a>
-            <a href="/logout">Logout</a>
+            <form class="inline-form" method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="logout-btn" type="submit">Logout</button></form>
         </div>
     </nav>
 
@@ -100,7 +105,7 @@
                         <td>{{ row[2] }}</td>
                         <td>{{ row[3] }}</td>
                         <td>{{ row[4] }}</td>
-                        <td><a href="/delete_meal/{{ row[0] }}" class="btn-delete">✕</a></td>
+                        <td><form class="inline-form" method="POST" action="/delete_meal/{{ row[0] }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button type="submit" class="btn-delete" aria-label="Delete record">✕</button></form></td>
                     </tr>
                     {% endfor %}
                 </table>
@@ -121,7 +126,7 @@
                         <td>{{ row[1] }}</td>
                         <td>{{ row[2] }}</td>
                         <td>{{ row[3] }} min</td>
-                        <td><a href="/delete_workout/{{ row[0] }}" class="btn-delete">✕</a></td>
+                        <td><form class="inline-form" method="POST" action="/delete_workout/{{ row[0] }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button type="submit" class="btn-delete" aria-label="Delete record">✕</button></form></td>
                     </tr>
                     {% endfor %}
                 </table>
@@ -141,7 +146,7 @@
                     <tr>
                         <td>{{ row[1] }}</td>
                         <td>{{ row[2] }} lbs</td>
-                        <td><a href="/delete_weight/{{ row[0] }}" class="btn-delete">✕</a></td>
+                        <td><form class="inline-form" method="POST" action="/delete_weight/{{ row[0] }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button type="submit" class="btn-delete" aria-label="Delete record">✕</button></form></td>
                     </tr>
                     {% endfor %}
                 </table>
@@ -198,17 +203,12 @@
                 <div class="goal-row">
                     <div class="goal-header">
                         <span class="goal-type">{{ row[1] }}</span>
-                        <a href="/delete_goal/{{ row[0] }}" class="btn-delete">✕</a>
+                        <form class="inline-form" method="POST" action="/delete_goal/{{ row[0] }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button type="submit" class="btn-delete" aria-label="Delete record">✕</button></form>
                     </div>
                     <div class="goal-values">
                         Current: {{ row[3] }} → Target: {{ row[2] }}
                         {% if row[4] %} | Due: {{ row[4] }}{% endif %}
                     </div>
-                    {% if row[3] and row[2] %}
-                    <div class="progress-bar-bg">
-                        <div class="progress-bar" style="width: {{ [[(row[3] / row[2]) * 100, 0]|max, 100]|min }}%"></div>
-                    </div>
-                    {% endif %}
                 </div>
                 {% endfor %}
                 {% else %}

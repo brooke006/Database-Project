@@ -33,6 +33,7 @@
         <h2>Log Sleep</h2>
         <p class="subtitle">Track your recovery and energy</p>
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <label>Date</label>
             <input type="date" name="log_date" required>
             <label>Sleep Hours</label>
