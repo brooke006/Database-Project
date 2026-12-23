@@ -33,6 +33,7 @@
         <h2>Log Water Intake</h2>
         <p class="subtitle">Stay hydrated, stay strong</p>
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <label>Date</label>
             <input type="date" name="log_date" required>
             <label>Ounces Consumed</label>

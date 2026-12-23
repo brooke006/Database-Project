@@ -35,6 +35,7 @@
         <h2>🎯 Set a Goal</h2>
         <p class="subtitle">Define what you're working toward</p>
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <label>Goal Type</label>
             <select name="goal_type">
                 <option value="Target Weight (lbs)">Target Weight (lbs)</option>
@@ -72,3 +73,4 @@
     </div>
 </body>
 </html>
+

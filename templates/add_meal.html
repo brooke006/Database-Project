@@ -25,6 +25,7 @@
         <h2>🍽 Log a Meal</h2>
         <p class="subtitle">Track your nutrition</p>
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <label>Meal Name</label>
             <input type="text" name="meal_name" placeholder="e.g. Grilled Chicken Salad" required>
             <label>Date</label>

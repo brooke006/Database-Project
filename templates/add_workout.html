@@ -33,6 +33,7 @@
         <h2>Log a Workout</h2>
         <p class="subtitle">Track your training</p>
         <form method="POST">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <label>Date</label>
             <input type="date" name="workout_date" required>
             <label>Workout Type</label>
